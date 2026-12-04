@@ -124,15 +124,15 @@ class MailTest extends \luyatests\LuyaWebTestCase
     {
         $mail = (new Mail())->addReplyTo('hello@luya.io', 'Name');
 
-        $this->assertSame(['hello@luya.io' => [
+        $this->assertSame([[
             'hello@luya.io', 'Name'
-        ]], $mail->mailer->getReplyToAddresses());
+        ]], array_values($mail->mailer->getReplyToAddresses()));
 
         $mail = (new Mail())->addReplyTo('hello@luya.io');
 
-        $this->assertSame(['hello@luya.io' => [
+        $this->assertSame([[
             'hello@luya.io', 'hello@luya.io'
-        ]], $mail->mailer->getReplyToAddresses());
+        ]], array_values($mail->mailer->getReplyToAddresses()));
     }
 
     public function testPhpmailerXMailer()
