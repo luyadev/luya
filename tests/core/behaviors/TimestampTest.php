@@ -2,7 +2,7 @@
 
 namespace luyatests\core\behaviors;
 
-use luya\behaviors\Timestamp;
+use luya\behaviors\TimestampBehavior;
 use luyatests\data\models\DummyBaseModel;
 use luyatests\LuyaWebTestCase;
 use yii\base\ModelEvent;
@@ -14,7 +14,7 @@ class TimestampTest extends LuyaWebTestCase
         $event = new ModelEvent();
         $event->sender = new DummyBaseModel();
 
-        $behavior = new Timestamp();
+        $behavior = new TimestampBehavior();
         $behavior->insert = ['foo'];
         $behavior->beforeInsert($event);
 
@@ -27,7 +27,7 @@ class TimestampTest extends LuyaWebTestCase
         $event = new ModelEvent();
         $event->sender = new DummyBaseModel();
 
-        $behavior = new Timestamp();
+        $behavior = new TimestampBehavior();
         $behavior->update = ['foo'];
         $behavior->beforeUpdate($event);
 
