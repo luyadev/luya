@@ -1,10 +1,9 @@
 describe("Test LazyLoading: Image loading", function() {
     var originalTimeout;
-    var basicLazyLoadImageFixture = '<img class="js-lazyimage lazyimage" data-src="https://source.unsplash.com/random/500x250" data-width="500" data-height="250">';
+    var basicLazyLoadImageFixture = '<img class="js-lazyimage lazyimage" data-src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-width="500" data-height="250">';
 
     beforeEach(function() {
-        // Increase timeout to 30 seconds in case unsplash has a
-        // major problem
+        // Increase timeout to 30 seconds in case the browser is slow to start
         originalTimeout = jasmine.DEFAULT_TIMEOUT_INTERVAL;
         jasmine.DEFAULT_TIMEOUT_INTERVAL = 30000;
     });
