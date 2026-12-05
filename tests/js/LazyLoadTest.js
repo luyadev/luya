@@ -30,8 +30,9 @@ describe("Test LazyLoading: Image loading", function() {
             // Check every half second if the image has been loaded
             // and if so, call the done() function
             // var startTime = Date.now();
-            setInterval(function() {
+            const interval = setInterval(function() {
                 if(imageLoaded) {
+                    clearInterval(interval);
                     // Check if this.imageId has class loaded
                     expect(fixture.find(`.lazyimage-${imageId}`).hasClass('loaded')).toBe(true);
                     done();

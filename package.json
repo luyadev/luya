@@ -6,14 +6,11 @@
   "author": "Marc Stampfli <marc@zephir.ch>",
   "license": "MIT",
   "devDependencies": {
-    "jasmine": "^3.5.0",
-    "karma": "^6.3.16",
-    "karma-chrome-launcher": "^3.1.0",
-    "karma-firefox-launcher": "^1.2.0",
-    "karma-jasmine": "^2.0.1",
-    "karma-jasmine-jquery": "^0.1.1",
-    "karma-phantomjs-launcher": "^1.0.4",
-    "karma-safari-launcher": "^1.0.0"
+    "jasmine-jquery": "^2.1.1",
+    "jquery": "^3.7.1",
+    "karma": "^6.4.4",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-jasmine": "^5.1.0"
   },
   "scripts": {
       "test": "karma start actions.karma.conf.js",

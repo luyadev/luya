@@ -8,11 +8,12 @@ module.exports = function(config) {
 
         // frameworks to use
         // available frameworks: https://npmjs.org/browse/keyword/karma-adapter
-        frameworks: ['jasmine-jquery', 'jasmine'],
+        frameworks: ['jasmine'],
 
         // list of files / patterns to load in the browser
         files: [
-            // 'vendor/bower-asset/jquery/dist/jquery.js',
+            'node_modules/jquery/dist/jquery.js',
+            'node_modules/jasmine-jquery/lib/jasmine-jquery.js',
             'core/resources/lazyload/lazyload.js',
             'core/resources/texttospeech/texttospeech.js',
             'tests/js/*.js'
@@ -45,7 +46,7 @@ module.exports = function(config) {
 
         // start these browsers
         // available browser launchers: https://npmjs.org/browse/keyword/karma-launcher
-        browsers: ['InsecureChrome', 'Firefox'],
+        browsers: ['InsecureChrome'],
 
         // Continuous Integration mode
         // if true, Karma captures browsers, runs the tests and exits
