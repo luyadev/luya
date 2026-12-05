@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Install PHP
-        uses: shivammathur/setup-php@2.21.0
+        uses: shivammathur/setup-php@2.40.0
         with:
           php-version: '8.1'
           extensions: mbstring, intl
@@ -35,10 +35,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Install PHP
-        uses: shivammathur/setup-php@2.21.0
+        uses: shivammathur/setup-php@2.40.0
         with:
           php-version: '8.1'
           extensions: mbstring, intl
@@ -53,7 +53,7 @@ jobs:
       - name: Rector tests
         run: composer rector
 
-      - uses: stefanzweifel/git-auto-commit-action@v4
+      - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: Apply rector changes
 
@@ -62,7 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
         - name: Checkout
-          uses: actions/checkout@v3
+          uses: actions/checkout@v7
 
         - name: Install
           run: composer install
@@ -70,7 +70,7 @@ jobs:
         - name: Run php-cs-fixer
           run: composer phpcsfixer
 
-        - uses: stefanzweifel/git-auto-commit-action@v4
+        - uses: stefanzweifel/git-auto-commit-action@v5
           with:
               commit_message: Apply php-cs-fixer changes
 
@@ -97,11 +97,11 @@ jobs:
     steps:
       ## checkout the repoistory 
       - name: Checkout Repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       ## Install(?) php
       - name: Install PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@2.40.0
         with:
           php-version: ${{ matrix.php }}
           extensions: curl, dom, imagick, intl, mbstring, mcrypt, memcached, mysql, pdo, pdo_mysql, pdo_pgsql, pdo_sqlite, pgsql, sqlite
@@ -141,8 +141,7 @@ jobs:
     name: Node
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v1
-      - run: git config --global url."https://".insteadOf git://
+      - uses: actions/checkout@v7
       - run: yarn
       - run: sudo apt-get install xvfb
       - run: xvfb-run --auto-servernum yarn test
