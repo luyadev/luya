@@ -5,6 +5,8 @@ In order to read more about upgrading and BC breaks have a look at the [UPGRADE 
 
 ## 2.3.2
 
++ [#2203](https://github.com/luyadev/luya/pull/2203) Allow PHPMailer 7 (`^6.0 || ^7.0`). All PHPMailer versions prior to 7.4.0 are affected by security advisories published on 4 December 2026 and are blocked by Composer >= 2.9.
+
 ## 2.3.1 (7. February 2024) 
 
 + [#2187](https://github.com/luyadev/luya/pull/2187) Fixed parameter placeholders in translations (bg, hu, ro)

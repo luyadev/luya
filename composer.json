@@ -30,7 +30,7 @@
     "luyadev/yii-helpers": "^1.0",
     "yiisoft/yii2": "~2.0.15",
     "curl/curl": "^2.0 || ^1.0",
-    "phpmailer/phpmailer": "^6.0",
+    "phpmailer/phpmailer": "^6.0 || ^7.0",
     "nadar/php-composer-reader": "^1.0",
     "cpliakas/git-wrapper": "^1.0 || ^2.0",
     "giggsey/libphonenumber-for-php": "^8.11"
