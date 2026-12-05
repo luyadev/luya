@@ -24,11 +24,6 @@ jobs:
           COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           update: true
 
-      # TEMPORARY: remove once luyadev/luya-core 2.3.2 (PHPMailer 7) is on Packagist.
-      # luya-testsuite pulls Packagist luya-core with phpmailer ^6.0, which Composer blocks for security advisories.
-      - name: Alias PHPMailer 7 as 6 (temporary)
-        run: composer require --no-update --no-interaction "phpmailer/phpmailer:7.4.1 as 6.99.0"
-
       - name: Install dependencies
         run: composer install --prefer-dist --no-interaction --no-progress --optimize-autoloader
 
@@ -52,17 +47,8 @@ jobs:
           COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           update: true
 
-      # TEMPORARY: remove once luyadev/luya-core 2.3.2 (PHPMailer 7) is on Packagist.
-      # luya-testsuite pulls Packagist luya-core with phpmailer ^6.0, which Composer blocks for security advisories.
-      - name: Alias PHPMailer 7 as 6 (temporary)
-        run: composer require --no-update --no-interaction "phpmailer/phpmailer:7.4.1 as 6.99.0"
-
       - name: Install dependencies
         run: composer install --prefer-dist --no-interaction --no-progress --optimize-autoloader
-
-      # TEMPORARY: undo the PHPMailer alias so the auto-commit below never commits it.
-      - name: Restore composer.json (temporary)
-        run: git checkout -- composer.json
 
       - name: Rector tests
         run: composer rector
@@ -78,17 +64,8 @@ jobs:
         - name: Checkout
           uses: actions/checkout@v3
 
-        # TEMPORARY: remove once luyadev/luya-core 2.3.2 (PHPMailer 7) is on Packagist.
-        # luya-testsuite pulls Packagist luya-core with phpmailer ^6.0, which Composer blocks for security advisories.
-        - name: Alias PHPMailer 7 as 6 (temporary)
-          run: composer require --no-update --no-interaction "phpmailer/phpmailer:7.4.1 as 6.99.0"
-
         - name: Install
           run: composer install
-
-        # TEMPORARY: undo the PHPMailer alias so the auto-commit below never commits it.
-        - name: Restore composer.json (temporary)
-          run: git checkout -- composer.json
 
         - name: Run php-cs-fixer
           run: composer phpcsfixer
@@ -132,11 +109,6 @@ jobs:
           coverage: xdebug
 
       ## install composer
-      # TEMPORARY: remove once luyadev/luya-core 2.3.2 (PHPMailer 7) is on Packagist.
-      # luya-testsuite pulls Packagist luya-core with phpmailer ^6.0, which Composer blocks for security advisories.
-      - name: Alias PHPMailer 7 as 6 (temporary)
-        run: composer require --no-update --no-interaction "phpmailer/phpmailer:7.4.1 as 6.99.0"
-
       - name: Install dependencies
         run: composer install $DEFAULT_COMPOSER_FLAGS
 
