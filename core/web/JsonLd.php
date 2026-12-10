@@ -330,7 +330,8 @@ class JsonLd extends BaseObject
     {
         if (self::$_view === null) {
             Yii::$app->view->on(View::EVENT_BEGIN_BODY, function ($event) {
-                echo '<script type="application/ld+json">' . Json::encode($event->sender->params) . '</script>';
+                // JSON_HEX_TAG keeps user data like "</script>" from closing the script element (GHSA-5x66-rwp8-x22c)
+                echo '<script type="application/ld+json">' . Json::encode($event->sender->params, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '</script>';
             });
 
             self::$_view = true;

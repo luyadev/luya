@@ -48,13 +48,15 @@ class JsonLdTest extends ConsoleApplicationTestCase
     public function testAssignView()
     {
         Jsonld::addGraph(['foo' => 'bar']);
+        Jsonld::comment()->setText('</script><script>alert(1)</script>');
         // this test should only be run once, this its testing the script to view ld part.
         ob_start();
         $this->app->view->beginBody();
         $out = ob_get_contents();
         ob_end_clean();
 
-        $this->assertStringContainsString('<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"foo":"bar"}]}</script>', $out);
+        $this->assertStringContainsString('<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"foo":"bar"},{"text":"\\u003C/script\\u003E\\u003Cscript\\u003Ealert(1)\\u003C/script\\u003E","@type":"Comment"}]}</script>', $out);
+        $this->assertStringNotContainsString('<script>alert(1)', $out);
         JsonLd::reset();
     }
 
