@@ -43,9 +43,9 @@ class ControllerTest extends LuyaWebTestCase
         $response = $ctrl->sendModelError($model);
 
         $this->assertSame(2, count($response));
-        $this->arrayHasKey('field', $response[0]);
+        $this->assertArrayHasKey('field', $response[0]);
         $this->assertSame('firstname', $response[0]['field']);
-        $this->arrayHasKey('message', $response[0]);
+        $this->assertArrayHasKey('message', $response[0]);
     }
 
     public function testSendArrayError()

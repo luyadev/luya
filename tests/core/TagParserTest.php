@@ -66,7 +66,7 @@ class TagParserTest extends LuyaWebTestCase
 
         $tags = TagParser::getInstantiatedTagObjects();
 
-        $this->arrayHasKey('foo', $tags);
+        $this->assertArrayHasKey('foo', $tags);
 
         $this->assertInstanceOf('luya\tag\tags\LinkTag', $tags['foo']);
     }

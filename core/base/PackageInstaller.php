@@ -7,8 +7,9 @@ use yii\base\BaseObject;
 /**
  * Represents the extracted data from the LUYA composer plugin installer.php file inside the vendor.
  *
- * @property string $timestamp
- * @property PackageConfig[] $configs
+ * @property integer $timestamp
+ * @property-read PackageConfig[] $configs
+ * @property-write array $configs
  *
  * @author Basil Suter <basil@nadar.io>
  * @since 1.0.0

@@ -93,9 +93,11 @@ class ThemeManagerTest extends LuyaWebTestCase
         $themeManager->activeThemeName = '@app/themes/blank3';
         $themeManager->setup();
 
+        // @phpstan-ignore mspirkovYii2.viewRenderExistenceValidation (the view is resolved by the theme at runtime)
         $result = \Yii::$app->getView()->render('//test/index');
         $this->assertEquals("DEFAULT BLANK THEME", $result);
 
+        // @phpstan-ignore mspirkovYii2.viewRenderExistenceValidation (the view is resolved by the theme at runtime)
         $result = \Yii::$app->getView()->render('//test/index2');
         $this->assertEquals("BLANK 2 THEME", $result);
     }

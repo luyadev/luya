@@ -16,6 +16,8 @@ use Yii;
  * $model->addRule(['query'], 'required');
  * ```
  *
+ * @property array $attributeHints An array with key value pairing where key is the attribute and value the hint.
+ *
  * @author Basil Suter <basil@nadar.io>
  * @since 1.0.0
  */

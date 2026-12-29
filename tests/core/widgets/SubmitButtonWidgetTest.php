@@ -12,6 +12,7 @@ class SubmitButtonWidgetTest extends LuyaWebTestCase
     public function testException()
     {
         $this->expectException(\TypeError::class);
+        // @phpstan-ignore mspirkovYii2.widgetPropertiesValidation (the wrong type is what this test is about)
         SubmitButtonWidget::widget(['label' => 'foo', 'pushed' => 'barfoo', 'activeForm' => 'wrongType', 'options' => ['class' => 'btn']]);
     }
 

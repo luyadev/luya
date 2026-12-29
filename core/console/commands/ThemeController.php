@@ -29,7 +29,7 @@ class ThemeController extends \luya\console\Command
      * @return int
      * @throws \yii\base\Exception
      */
-    public function actionCreate(string $themeName = null)
+    public function actionCreate(?string $themeName = null)
     {
         Console::clearScreenBeforeCursor();
 
@@ -88,7 +88,7 @@ class ThemeController extends \luya\console\Command
             $themeFolder. DIRECTORY_SEPARATOR . ucfirst($themeName) . 'Asset.php' => $this->renderAssetClass($themeName),
             $themeFolder. DIRECTORY_SEPARATOR . 'resources'.DIRECTORY_SEPARATOR. $themeName .'.css' => '',
             $themeFolder. DIRECTORY_SEPARATOR . 'views'.DIRECTORY_SEPARATOR.'layouts'.DIRECTORY_SEPARATOR.'theme.php' => $this->renderLayout($themeName),
-            $themeFolder. DIRECTORY_SEPARATOR . 'views'.DIRECTORY_SEPARATOR.'cmslayouts'.DIRECTORY_SEPARATOR.'theme.php' => $this->renderCmsLayout($themeName),
+            $themeFolder. DIRECTORY_SEPARATOR . 'views'.DIRECTORY_SEPARATOR.'cmslayouts'.DIRECTORY_SEPARATOR.'theme.php' => $this->renderCmsLayout(),
         ];
 
         foreach ($contents as $fileName => $content) {

@@ -62,7 +62,7 @@ class ElementTest extends \luyatests\LuyaWebTestCase
     public function testGetNames()
     {
         $element = new \luya\web\Element();
-        $element->addElement('name', function () use ($element) {
+        $element->addElement('name', function () {
         });
 
         $names = $element->getNames();
@@ -114,7 +114,7 @@ class ElementTest extends \luyatests\LuyaWebTestCase
     public function testMockedArguemntsAsMockedArgsParam()
     {
         $element = new Element();
-        $element->addElement('elementName', function () use ($element) {
+        $element->addElement('elementName', function () {
             // nothing happens here
         }, ['foo' => 'bar', 'param' => 'value']);
         $this->assertFalse($element->getMockedArgValue('elementName', 'notexists'));

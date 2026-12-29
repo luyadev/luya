@@ -39,8 +39,9 @@
     "luyadev/luya-testsuite": "^3.1.4",
     "unglue/client": "^1.5",
     "friendsofphp/php-cs-fixer": "^3.2",
-    "phpstan/phpstan": "^1.7",
-    "rector/rector": "^0.14.2"
+    "phpstan/phpstan": "^2.4",
+    "rector/rector": "^2.9",
+    "mspirkov/yii2-phpstan": "^1.1"
   },
   "autoload": {
     "psr-4": {

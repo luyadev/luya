@@ -10,6 +10,8 @@ use yii\validators\EmailValidator;
  *
  * Represent a {{luya\web\LinkInterface}} of an e-mail mailto link.
  *
+ * @property string|boolean $email The e-mail which should be used for the mailto link, false if the provided e-mail is not valid.
+ *
  * @author Basil Suter <basil@nadar.io>
  * @since 1.0.0
  */
