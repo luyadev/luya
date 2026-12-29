@@ -60,7 +60,7 @@ class TelephoneLink extends BaseLink
     /**
      * Getter method for the telephone.
      *
-     * @return string Returns the telephone from the setter method, if telephone is not valid false is returned.
+     * @return string|boolean Returns the telephone from the setter method, if telephone is not valid false is returned.
      */
     public function getTelephone()
     {
