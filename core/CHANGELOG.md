@@ -3,10 +3,14 @@
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](https://semver.org/).
 In order to read more about upgrading and BC breaks have a look at the [UPGRADE Document](UPGRADE.md).
 
-## 2.3.3 (in progress)
+## 2.3.4 (in progress)
 
 + Fixed the PHP 8.4 deprecation "Implicitly marking parameter as nullable" in `luya\console\commands\ThemeController::actionCreate()`.
 + Added missing and corrected wrong PHPDoc types of the magic properties in `luya\base\DynamicModel`, `luya\base\PackageInstaller`, `luya\web\EmailLink` and `luya\web\TelephoneLink`.
+
+## 2.3.3 (10. December 2026)
+
++ [GHSA-5x66-rwp8-x22c](https://github.com/luyadev/luya/security/advisories/GHSA-5x66-rwp8-x22c) Fixed stored XSS in `luya\web\JsonLd`: values containing `</script>` could break out of the JSON-LD script element. `<` and `>` are now encoded as `<` / `>`.
 
 ## 2.3.2 (5. December 2026)
 
