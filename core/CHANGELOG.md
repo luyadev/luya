@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](https://semver.org/).
 In order to read more about upgrading and BC breaks have a look at the [UPGRADE Document](UPGRADE.md).
 
+## 2.3.3 (in progress)
+
++ Fixed the PHP 8.4 deprecation "Implicitly marking parameter as nullable" in `luya\console\commands\ThemeController::actionCreate()`.
++ Added missing and corrected wrong PHPDoc types of the magic properties in `luya\base\DynamicModel`, `luya\base\PackageInstaller`, `luya\web\EmailLink` and `luya\web\TelephoneLink`.
+
 ## 2.3.2 (5. December 2026)
 
 + [#2203](https://github.com/luyadev/luya/pull/2203) Allow PHPMailer 7 (`^6.0 || ^7.0`). All PHPMailer versions prior to 7.4.0 are affected by security advisories published on 4 December 2026 and are blocked by Composer >= 2.9.
