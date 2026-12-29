@@ -3,10 +3,14 @@
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](https://semver.org/).
 In order to read more about upgrading and BC breaks have a look at the [UPGRADE Document](UPGRADE.md).
 
-## 2.3.4 (in progress)
+## 2.3.5 (in progress)
 
 + Fixed the PHP 8.4 deprecation "Implicitly marking parameter as nullable" in `luya\console\commands\ThemeController::actionCreate()`.
 + Added missing and corrected wrong PHPDoc types of the magic properties in `luya\base\DynamicModel`, `luya\base\PackageInstaller`, `luya\web\EmailLink` and `luya\web\TelephoneLink`.
+
+## 2.3.4 (30. December 2026)
+
++ Added `luya\web\Request::hasCustomCookieValidationKey()` for checking the effective cookie settings. Set a private key and update the admin module for the login fixes. See the [upgrade notes](UPGRADE.md).
 
 ## 2.3.3 (10. December 2026)
 

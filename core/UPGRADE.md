@@ -3,6 +3,23 @@ LUYA UPGRADE
 
 This document will help you upgrading from a LUYA Version into another. For more detailed informations about the breaking changes **click the issue detail link**, there you can examples of how to change your code.
 
+## 2.3.4
+
+In the installation's **untracked** `configs/env.php`, merge this into the web request settings before `$config->toArray(...)`. Replace the placeholder before deployment with the encoded value of at least 32 random bytes generated once for this installation. Never use the placeholder, LUYA's default or a key copied from documentation. All are public.
+
+```php
+$config->webComponent('request', [
+    'enableCookieValidation' => true,
+    'cookieValidationKey' => '<replace with the private site key>',
+]);
+```
+
+Keep the key outside version control, stable across deployments and identical on all web servers for this installation. Use separate keys for other sites and environments. If you use `getenv('LUYA_COOKIE_VALIDATION_KEY')` instead, first verify that **every web process** receives a non-empty string without printing it. PHP-FPM clears the environment by default. A missing value can make requests that read cookies fail.
+
+Update Yii as well. Update `luyadev/luya-module-admin` to the fixed release for your line (5.0.7 or 6.0.2) or newer. **Core alone does not fix admin authentication.** The request helper checks that validation is enabled with a non-empty string different from the built-in default. It cannot establish that a value is private. Existing cookie handling is unchanged.
+
+Switch servers together. A key change invalidates old signed cookies. Reload open forms and expect remembered users to sign in again. Server sessions may survive. If a public key was used, arrange a sign-out, revoke outstanding admin logins and device keys, expire affected server sessions and review account activity. Check any separate visitor `user` component that enables automatic login. Disable it until it has a private key and strict identity checks.
+
 ## 2.3.0
 
 + [#2165](https://github.com/luyadev/luya/pull/2165) Official deprecated unit tests for php 7.0 and 7.1. The minium php version is now 7.2, see [php supported versions](https://www.php.net/supported-versions.php). The code keeps the same and should be backwards compatible but its not official tested anymore.
