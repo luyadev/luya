@@ -23,11 +23,8 @@ class Request extends \yii\web\Request
     public $forceWebRequest = false;
 
     /**
-     * @var string The validation cookie for cookies, should be overwritten in your configuration.
-     *
-     * The cookie validation key is generated randomly or by any new release but should be overriten in your config.
-     *
-     * http://randomkeygen.com using a 504-bit WPA Key
+     * @var string Set a private, random key for this installation, shared across its web servers.
+     * The legacy default is public and cannot establish trust in a cookie.
      */
     public $cookieValidationKey = '(`1gq(|TI2Zxx7zZH<Zk052a9a$@l2EtD9wT`lkTO@7uy{cPaJt4y70mxh4q(3';
 
@@ -39,6 +36,18 @@ class Request extends \yii\web\Request
     ];
 
     private $_isAdmin;
+
+    /**
+     * Check the effective configuration, including changes made during bootstrap.
+     * @return bool Whether validation is enabled with a site-supplied key.
+     * @since 2.3.4
+     */
+    public function hasCustomCookieValidationKey()
+    {
+        return $this->enableCookieValidation && is_string($this->cookieValidationKey)
+            && $this->cookieValidationKey !== ''
+            && $this->cookieValidationKey !== get_class_vars(self::class)['cookieValidationKey'];
+    }
 
     /**
      * Setter method to force isAdmin request.

@@ -8,6 +8,21 @@ use Yii;
 
 class RequestTest extends \luyatests\LuyaWebTestCase
 {
+    public function testCustomCookieValidationKey()
+    {
+        $request = new Request();
+        $this->assertFalse($request->hasCustomCookieValidationKey());
+        foreach ([0, 123, false, true, null, '', ['example']] as $key) {
+            $request->cookieValidationKey = $key;
+            $this->assertFalse($request->hasCustomCookieValidationKey());
+        }
+
+        $request->cookieValidationKey = 'example';
+        $this->assertTrue($request->hasCustomCookieValidationKey());
+        $request->enableCookieValidation = false;
+        $this->assertFalse($request->hasCustomCookieValidationKey());
+    }
+
     public function testisAdmin()
     {
         $this->app->setModule('newsadmin', ['class' => Module::class]);
