@@ -2,8 +2,8 @@
 
 namespace luyatests\core\web;
 
-use luya\admin\Module;
 use luya\web\Request;
+use luyatests\data\modules\unitmodule\Module;
 use Yii;
 
 class RequestTest extends \luyatests\LuyaWebTestCase

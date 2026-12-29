@@ -49,7 +49,7 @@ class GroupUserTest extends LuyaWebTestCase
 {
     public function testInGroupButIsGuest()
     {
-        $user = new GroupUser(['identityClass' => 'GroupAUserIdentity']);
+        $user = new GroupUser(['identityClass' => GroupAUserIdentity::class]);
         $this->assertTrue($user->isGuest);
         $this->assertFalse($user->inGroup('group-a'));
     }
@@ -59,7 +59,7 @@ class GroupUserTest extends LuyaWebTestCase
      */
     public function testIsGuestInGroup()
     {
-        $user = new GroupUser(['identityClass' => 'GroupAUserIdentity']);
+        $user = new GroupUser(['identityClass' => GroupAUserIdentity::class]);
         $user->login(GroupAUserIdentity::findIdentity(1));
         $this->assertFalse($user->isGuest);
         $this->assertFalse($user->inGroup('group-b'));

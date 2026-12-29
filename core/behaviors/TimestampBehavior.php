@@ -54,7 +54,7 @@ class TimestampBehavior extends Behavior
     public function beforeInsert($event)
     {
         foreach ($this->insert as $field) {
-            $event->sender->$field = time();
+            $event->sender->{$field} = time();
         }
     }
 
@@ -66,7 +66,7 @@ class TimestampBehavior extends Behavior
     public function beforeUpdate($event)
     {
         foreach ($this->update as $field) {
-            $event->sender->$field = time();
+            $event->sender->{$field} = time();
         }
     }
 }

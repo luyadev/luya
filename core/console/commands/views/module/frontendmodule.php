@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * @var string $name The human readable module name.
+ * @var string $ns The namespace where the module is stored in.
+ * @var string $luyaText The generator intro text.
+ */
 
 echo "<?php\n";
 ?>

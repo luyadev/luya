@@ -1,9 +1,9 @@
 <?php
 /**
- * @var $humanName  The human readable name.
- * @var $luyaText The markdown intro text
- * @var $name The module name (lowercase)
- * @var $ns The namespace where the module is stored in.
+ * @var string $humanName The human readable name.
+ * @var string $luyaText The markdown intro text
+ * @var string $name The module name (lowercase)
+ * @var string $ns The namespace where the module is stored in.
  */
 ?># <?= $humanName; ?> Module
 

@@ -131,7 +131,7 @@ trait CacheableTrait
                 $dependency = Yii::createObject($dependency);
             }
 
-            return Yii::$app->cache->set($key, $value, is_null($cacheExpiration) ? $this->_cacheExpiration : $cacheExpiration, $dependency);
+            return Yii::$app->cache->set($key, $value, $cacheExpiration ?? $this->_cacheExpiration, $dependency);
         }
 
         return false;

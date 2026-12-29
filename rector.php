@@ -4,22 +4,15 @@ declare(strict_types=1);
 
 use Rector\CodeQuality\Rector\Class_\InlineConstructorDefaultToPropertyRector;
 use Rector\Config\RectorConfig;
-use Rector\Set\ValueObject\LevelSetList;
 
-return static function (RectorConfig $rectorConfig): void {
-    $rectorConfig->paths([
-        __DIR__ . '/core'
-    ]);
-
-    $rectorConfig->skip([
+return RectorConfig::configure()
+    ->withPaths([
+        __DIR__ . '/core',
+    ])
+    ->withSkip([
         __DIR__ . '/core/vendor',
-    ]);
-
-    // register a single rule
-    $rectorConfig->rule(InlineConstructorDefaultToPropertyRector::class);
-
-    // define sets of rules
-    $rectorConfig->sets([
-        LevelSetList::UP_TO_PHP_70
-    ]);
-};
+    ])
+    ->withRules([
+        InlineConstructorDefaultToPropertyRector::class,
+    ])
+    ->withPhpSets(php70: true);

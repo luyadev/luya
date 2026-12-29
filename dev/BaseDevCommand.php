@@ -64,7 +64,7 @@ class BaseDevCommand extends Command
      *
      * @param string $key
      * @param mixed $defaultValue The value used when nothing is given
-     * @return boolean
+     * @return mixed The value from the config, or the default value if the key does not exist.
      */
     protected function getConfig($key, $defaultValue = null)
     {

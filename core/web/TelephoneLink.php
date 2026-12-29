@@ -10,7 +10,7 @@ use yii\validators\RegularExpressionValidator;
  *
  * Represent a {{luya\web\LinkInterface}} of an telephone link.
  *
- * @property $telephone
+ * @property string|boolean $telephone The telephone number which should be used for the tel link, false if the provided number is not valid.
  *
  * @author Bennet Klarhölter <boehsermoe@me.com>
  * @since 1.0.9
@@ -60,7 +60,7 @@ class TelephoneLink extends BaseLink
     /**
      * Getter method for the telephone.
      *
-     * @return string Returns the telephone from the setter method, if telephone is not valid false is returned.
+     * @return string|boolean Returns the telephone from the setter method, if telephone is not valid false is returned.
      */
     public function getTelephone()
     {

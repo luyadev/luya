@@ -12,7 +12,7 @@ class RestBehaviorsTraitTestStubWithUserBehaviorFalse extends Controller impleme
 {
     public function userAuthClass()
     {
-        false;
+        return false;
     }
 }
 
