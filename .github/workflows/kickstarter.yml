@@ -1,0 +1,63 @@
+name: Kickstarter
+
+# Creates a project with the command of the guide. A security advisory can make Composer refuse the packages without any
+# commit, so this runs every week. It is here because GitHub switches off schedules in a quiet repository.
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  new-project:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMPOSER_POLICY_ADVISORIES_BLOCK: "1"
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+    services:
+      # same name, database and user as in docker-compose.yml and configs/config.php
+      luya_db:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: luya
+          MYSQL_DATABASE: luya_kickstarter
+          MYSQL_USER: luya
+          MYSQL_PASSWORD: luya
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping -h 127.0.0.1" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - name: Install PHP
+        uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, fileinfo, gd, intl, mbstring, pdo_mysql, zip
+          tools: composer:v2
+          coverage: none
+
+      - name: Create a project
+        run: composer create-project luyadev/luya-kickstarter:^1.0 project --no-interaction
+
+      - name: The project has its own cookie validation key
+        working-directory: project
+        run: |
+          php -r "exit(strlen(require 'configs/cookie-key.php') === 64 ? 0 : 1);"
+
+      - name: Set up the database
+        working-directory: project
+        run: |
+          echo "127.0.0.1 luya_db" | sudo tee -a /etc/hosts
+          ./vendor/bin/luya migrate --interactive=0
+          ./vendor/bin/luya import
+          ./vendor/bin/luya admin/setup --email=test@example.com --password="$(openssl rand -hex 16)" --firstname=Test --lastname=Test --interactive=0
+
+      - name: Open the website and the administration
+        working-directory: project
+        run: ./vendor/bin/phpunit tests
